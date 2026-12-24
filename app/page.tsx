@@ -23,7 +23,18 @@ export default function HomePage() {
   const [active, setActive] = useState("Campus home");
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
-  const [joined, setJoined] = useState(false);\n  const [theme, setTheme] = useState<"light" | "dark" | "system">("system");\n  useEffect(() => {\n    const saved = window.localStorage.getItem("skillforge-theme");\n    if (saved === "light" || saved === "dark" || saved === "system") setTheme(saved);\n  }, []);\n  useEffect(() => {\n    const root = document.documentElement;\n    const resolved = theme === "system" ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : theme;\n    root.dataset.theme = resolved;\n    window.localStorage.setItem("skillforge-theme", theme);\n  }, [theme]);
+  const [joined, setJoined] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("system");
+  useEffect(() => {
+    const saved = window.localStorage.getItem("skillforge-theme");
+    if (saved === "light" || saved === "dark" || saved === "system") setTheme(saved);
+  }, []);
+  useEffect(() => {
+    const root = document.documentElement;
+    const resolved = theme === "system" ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : theme;
+    root.dataset.theme = resolved;
+    window.localStorage.setItem("skillforge-theme", theme);
+  }, [theme]);
   const visiblePeople = people.filter(p => (p.name + p.skills.join(" ")).toLowerCase().includes(query.toLowerCase()));
   return <main className="app-shell">
     <aside className="sidebar">
